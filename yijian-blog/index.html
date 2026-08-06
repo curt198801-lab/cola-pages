@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一建实务 · 口诀记忆博客</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">📐 一建实务记忆营<small>建筑工程管理与实务</small></div>
+    <nav class="main">
+      <a href="#" data-section="home" class="active">首页</a>
+      <a href="#" data-section="contract">合同管理</a>
+      <a href="#" data-section="material">材料·危大</a>
+      <a href="#" data-section="safety">施工安全</a>
+      <a href="#" data-section="mnemonics">口诀总表</a>
+      <a href="#" data-section="quiz">自测</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 首页 ============ -->
+<section class="page" id="page-home">
+  <div class="wrap">
+    <div class="hero">
+      <h1>用口诀，把考点刻进脑子</h1>
+      <p class="sub">一建《建筑工程管理与实务》理解 + 记忆双通道：每条口诀都配「为什么这样记」的逻辑解析，配合自测题闭环，把短时记忆变成长期记忆。</p>
+      <div class="badges">
+        <span class="badge">🧠 <span id="mastered-count">0</span> 条口诀已掌握</span>
+        <span class="badge">📋 共 <span id="mn-total">0</span> 条口诀</span>
+        <span class="badge">✍️ <span id="quiz-total">0</span> 道自测题</span>
+        <span class="badge">🗓️ 第十一章讲义精华</span>
+      </div>
+    </div>
+
+    <h2 style="font-size:20px;font-weight:800;color:var(--blue);margin-top:34px;">🗺️ 学习地图</h2>
+    <div class="map-grid">
+      <a class="map-card c1" data-goto="contract" href="#">
+        <div class="num">1</div>
+        <h3>施工合同管理</h3>
+        <p>文件解释顺序 9 项 · 合同管理原则 6 项。案例简答高频，口诀：协中投，专通技，图清其。</p>
+      </a>
+      <a class="map-card c2" data-goto="material" href="#">
+        <div class="num">2</div>
+        <h3>材料复试 · 危大工程</h3>
+        <p>人造板测甲醛 · 电子档案 2 年 · 专项方案谁编制。单选送分题，别丢。</p>
+      </a>
+      <a class="map-card c3" data-goto="safety" href="#">
+        <div class="num">3</div>
+        <h3>施工安全管理（第十一章）</h3>
+        <p>危险源 · 安全检查 · 高处作业 · 吊装 · 机具 · 事故等级。讲义精华 + 自带口诀全收录。</p>
+      </a>
+      <a class="map-card c4" data-goto="mnemonics" href="#">
+        <div class="num">4</div>
+        <h3>口诀总表</h3>
+        <p>全部口诀一页速查，考前 10 分钟过一遍，标记已掌握的自动记录进度。</p>
+      </a>
+      <a class="map-card c5" data-goto="quiz" href="#">
+        <div class="num">5</div>
+        <h3>自测闭环</h3>
+        <p>12 道历年风格单选，选完即出解析，错了回看口诀，直到全对。</p>
+      </a>
+    </div>
+
+    <div class="mn-card" style="margin-top:26px;">
+      <h3>📖 使用建议（怎么把口诀变成条件反射）</h3>
+      <ul class="points">
+        <li><b>第一遍：</b>按模块顺序读卡片，先看口诀，再看「为什么」，理解逻辑后再背口诀——理解是记忆的地基。</li>
+        <li><b>第二遍：</b>遮住展开内容，只看口诀，尝试还原完整考点；还原不出的标记「未掌握」。</li>
+        <li><b>第三遍：</b>做自测题，错题对应的口诀回炉；把已掌握的卡片点亮 ★，进度看得见。</li>
+        <li><b>冲刺：</b>考前翻「口诀总表」，10 分钟过完全部口诀，高频数字（1.2m / 2年 / 80分 / 36V…）重点扫。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 合同管理 ============ -->
+<section class="page" id="page-contract" style="display:none;">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">MODULE 1</div>
+      <h2>施工合同管理</h2>
+      <p>案例简答两大题源：合同文件的解释顺序（谁优先）、合同管理原则（怎么管）。记住一条主线：<b>特别优于一般、具体优于抽象、后签优于先签</b>。</p>
+    </div>
+    <div id="mn-list-contract"></div>
+  </div>
+</section>
+
+<!-- ============ 材料·危大 ============ -->
+<section class="page" id="page-material" style="display:none;">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">MODULE 2</div>
+      <h2>材料复试 · 危大工程</h2>
+      <p>三个高频单选考点，全是「对号入座」型题目：材料测什么、档案存几年、方案谁编制。每个都能用一句话口诀锁死。</p>
+    </div>
+    <div id="mn-list-material"></div>
+  </div>
+</section>
+
+<!-- ============ 施工安全 ============ -->
+<section class="page" id="page-safety" style="display:none;">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">MODULE 3</div>
+      <h2>施工安全管理（第十一章）</h2>
+      <p>取自张小强《建筑工程教材精讲》第十一章讲义，精选最高频考点与口诀：安全管理体系、危险源、安全检查、高处作业、吊装机具、事故等级。数字题密度最高的章节，务必配合口诀总表反复过。</p>
+    </div>
+    <div id="mn-list-safety"></div>
+  </div>
+</section>
+
+<!-- ============ 口诀总表 ============ -->
+<section class="page" id="page-mnemonics" style="display:none;">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">CHEAT SHEET</div>
+      <h2>口诀总表</h2>
+      <p>考前速查：全部口诀一页收齐。背口诀 → 还原考点 → 进自测验证。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="mn-table">
+        <thead>
+          <tr><th>模块</th><th>考点</th><th>口诀</th></tr>
+        </thead>
+        <tbody id="mn-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 自测 ============ -->
+<section class="page" id="page-quiz" style="display:none;">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">PRACTICE</div>
+      <h2>自测闭环</h2>
+      <p>12 道单选，覆盖合同、材料、危大、安全四大块。点击选项立即判分并给出解析——答错了别急着翻答案，先回忆口诀。</p>
+    </div>
+    <div class="quiz-head">
+      <div class="quiz-tabs">
+        <button class="quiz-tab active" data-tab="standard">📝 全考点自测</button>
+        <button class="quiz-tab" data-tab="wrong">🔁 错题重练（23 题）</button>
+      </div>
+    </div>
+    <div class="quiz-head" id="chips-standard">
+      <span class="score-chip">已答 <b id="standard-done">0</b> / 12</span>
+      <span class="score-chip">得分 <b id="standard-score">0</b> / 24</span>
+      <button class="reset-quiz" data-target="standard" style="margin-left:auto;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink-soft);">↺ 重新自测</button>
+    </div>
+    <div class="quiz-head" id="chips-wrong" style="display:none;">
+      <span class="score-chip">已答 <b id="wrong-done">0</b> / 23</span>
+      <span class="score-chip">得分 <b id="wrong-score">0</b> / 38</span>
+      <button class="reset-quiz" data-target="wrong" style="margin-left:auto;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink-soft);">↺ 重新重练</button>
+    </div>
+    <div class="result-banner" id="standard-result"></div>
+    <div class="result-banner" id="wrong-result" style="display:none;"></div>
+    <div class="quiz-panel" data-panel="standard">
+      <div id="quiz-list-standard"></div>
+    </div>
+    <div class="quiz-panel" data-panel="wrong" style="display:none;">
+      <div id="quiz-list-wrong"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    一建实务记忆营 · 口诀 + 逻辑 + 自测，三管齐下 🎯<br>
+    内容依据《建筑工程管理与实务》教材精讲（张小强）第十一章讲义及历年真题整理
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
