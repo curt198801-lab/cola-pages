@@ -16,6 +16,7 @@
       <a href="#" data-section="contract">合同管理</a>
       <a href="#" data-section="material">材料·危大</a>
       <a href="#" data-section="safety">施工安全</a>
+      <a href="#" data-section="cost">成本管理</a>
       <a href="#" data-section="mnemonics">口诀总表</a>
       <a href="#" data-section="quiz">自测</a>
     </nav>
@@ -53,15 +54,20 @@
         <h3>施工安全管理（第十一章）</h3>
         <p>危险源 · 安全检查 · 高处作业 · 吊装 · 机具 · 事故等级。讲义精华 + 自带口诀全收录。</p>
       </a>
-      <a class="map-card c4" data-goto="mnemonics" href="#">
+      <a class="map-card c6" data-goto="cost" href="#">
         <div class="num">4</div>
+        <h3>施工成本管理（第十章）</h3>
+        <p>挣值法三兄弟 BCWP/BCWS/ACWP · 偏差方向 · 价值工程 · 成本核算。多选高频，公式最易混。</p>
+      </a>
+      <a class="map-card c4" data-goto="mnemonics" href="#">
+        <div class="num">5</div>
         <h3>口诀总表</h3>
         <p>全部口诀一页速查，考前 10 分钟过一遍，标记已掌握的自动记录进度。</p>
       </a>
       <a class="map-card c5" data-goto="quiz" href="#">
-        <div class="num">5</div>
+        <div class="num">6</div>
         <h3>自测闭环</h3>
-        <p>12 道历年风格单选，选完即出解析，错了回看口诀，直到全对。</p>
+        <p>48 道自测题分三套：全考点 · 成本管理 · 错题重练，选完即出解析，错了回看口诀。</p>
       </a>
     </div>
 
@@ -113,6 +119,18 @@
   </div>
 </section>
 
+<!-- ============ 成本管理 ============ -->
+<section class="page" id="page-cost" style="display:none;">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">MODULE 4</div>
+      <h2>施工成本管理（第十章）</h2>
+      <p>挣值法（BCWP/BCWS/ACWP）是本章命脉：三个参数、四个偏差方向、两个比值指数，再加上价值工程与成本核算方法。公式题与多选题密度高，全部用口诀锁死。</p>
+    </div>
+    <div id="mn-list-cost"></div>
+  </div>
+</section>
+
 <!-- ============ 口诀总表 ============ -->
 <section class="page" id="page-mnemonics" style="display:none;">
   <div class="wrap">
@@ -138,11 +156,12 @@
     <div class="page-head">
       <div class="kicker">PRACTICE</div>
       <h2>自测闭环</h2>
-      <p>12 道单选，覆盖合同、材料、危大、安全四大块。点击选项立即判分并给出解析——答错了别急着翻答案，先回忆口诀。</p>
+      <p>三套自测：全考点 12 题、成本管理 13 题、错题重练 23 题，覆盖合同、材料、危大、安全、成本。点击选项立即判分并给出解析——答错了别急着翻答案，先回忆口诀。</p>
     </div>
     <div class="quiz-head">
       <div class="quiz-tabs">
         <button class="quiz-tab active" data-tab="standard">📝 全考点自测</button>
+        <button class="quiz-tab" data-tab="cost">💰 成本管理（13 题）</button>
         <button class="quiz-tab" data-tab="wrong">🔁 错题重练（23 题）</button>
       </div>
     </div>
@@ -151,15 +170,24 @@
       <span class="score-chip">得分 <b id="standard-score">0</b> / 24</span>
       <button class="reset-quiz" data-target="standard" style="margin-left:auto;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink-soft);">↺ 重新自测</button>
     </div>
+    <div class="quiz-head" id="chips-cost" style="display:none;">
+      <span class="score-chip">已答 <b id="cost-done">0</b> / 13</span>
+      <span class="score-chip">得分 <b id="cost-score">0</b> / 24</span>
+      <button class="reset-quiz" data-target="cost" style="margin-left:auto;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink-soft);">↺ 重新自测</button>
+    </div>
     <div class="quiz-head" id="chips-wrong" style="display:none;">
       <span class="score-chip">已答 <b id="wrong-done">0</b> / 23</span>
       <span class="score-chip">得分 <b id="wrong-score">0</b> / 38</span>
       <button class="reset-quiz" data-target="wrong" style="margin-left:auto;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink-soft);">↺ 重新重练</button>
     </div>
     <div class="result-banner" id="standard-result"></div>
+    <div class="result-banner" id="cost-result" style="display:none;"></div>
     <div class="result-banner" id="wrong-result" style="display:none;"></div>
     <div class="quiz-panel" data-panel="standard">
       <div id="quiz-list-standard"></div>
+    </div>
+    <div class="quiz-panel" data-panel="cost" style="display:none;">
+      <div id="quiz-list-cost"></div>
     </div>
     <div class="quiz-panel" data-panel="wrong" style="display:none;">
       <div id="quiz-list-wrong"></div>
@@ -170,7 +198,7 @@
 <footer>
   <div class="wrap">
     一建实务记忆营 · 口诀 + 逻辑 + 自测，三管齐下 🎯<br>
-    内容依据《建筑工程管理与实务》教材精讲（张小强）第十一章讲义及历年真题整理
+    内容依据《建筑工程管理与实务》教材精讲（张小强）第十一章讲义、第十章成本管理考点及历年真题整理
   </div>
 </footer>
 

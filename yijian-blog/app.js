@@ -31,11 +31,12 @@ function navTo(id) {
 
 // ---------- 口诀卡片渲染 ----------
 function renderMnemonics() {
-  const tagClass = { "合同管理": "tag-contract", "材料·危大": "tag-material", "施工安全": "tag-safety" };
+  const tagClass = { "合同管理": "tag-contract", "材料·危大": "tag-material", "施工安全": "tag-safety", "成本管理": "tag-cost" };
   const targets = [
     ["合同管理", "mn-list-contract"],
     ["材料·危大", "mn-list-material"],
-    ["施工安全", "mn-list-safety"]
+    ["施工安全", "mn-list-safety"],
+    ["成本管理", "mn-list-cost"]
   ];
   targets.forEach(([sec, elId]) => {
     const container = document.getElementById(elId);
@@ -133,11 +134,13 @@ function renderTable() {
 }
 
 // ---------- 自测（双题库：全考点 / 错题重练） ----------
-let quizState = { standard: {}, wrong: {} };
+let quizState = { standard: {}, wrong: {}, cost: {} };
 const QUIZ_SETS = [
   { key: "standard", list: QUIZ, container: "quiz-list-standard", isWrong: false },
+  { key: "cost", list: QUIZ_COST, container: "quiz-list-cost", isWrong: false },
   { key: "wrong", list: QUIZ_WRONG, container: "quiz-list-wrong", isWrong: true }
 ];
+const SET_MAP = { standard: QUIZ, cost: QUIZ_COST, wrong: QUIZ_WRONG };
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 
@@ -223,9 +226,9 @@ function answer(item, chosen, card, key) {
 function saveQuizProgress(key) {
   const state = quizState[key];
   const done = Object.keys(state).length;
-  const total = (key === "standard" ? QUIZ : QUIZ_WRONG).length;
+  const total = SET_MAP[key].length;
   const score = Object.values(state).reduce((a, b) => a + b, 0);
-  const max = (key === "standard" ? QUIZ : QUIZ_WRONG).reduce((a, q) => a + (q.single ? 1 : 2), 0);
+  const max = SET_MAP[key].reduce((a, q) => a + (q.single ? 1 : 2), 0);
   document.getElementById(key + "-done").textContent = done;
   document.getElementById(key + "-score").textContent = score;
   const banner = document.getElementById(key + "-result");
@@ -243,17 +246,18 @@ function setQuizTab(key) {
   document.querySelectorAll(".quiz-tab").forEach(b => {
     b.classList.toggle("active", b.dataset.tab === key);
   });
-  document.getElementById("chips-standard").style.display = key === "standard" ? "flex" : "none";
-  document.getElementById("chips-wrong").style.display = key === "wrong" ? "flex" : "none";
+  ["standard", "cost", "wrong"].forEach(k => {
+    document.getElementById("chips-" + k).style.display = k === key ? "flex" : "none";
+  });
   document.querySelectorAll(".quiz-panel").forEach(p => {
     p.style.display = p.dataset.panel === key ? "block" : "none";
   });
 }
 
 function resetQuiz(key) {
-  if (!confirm("确定要清空「" + (key === "standard" ? "全考点自测" : "错题重练") + "」的作答记录重新开始吗？")) return;
+  if (!confirm("确定要清空「" + (key === "standard" ? "全考点自测" : key === "cost" ? "成本管理自测" : "错题重练") + "」的作答记录重新开始吗？")) return;
   quizState[key] = {};
-  const container = document.getElementById(key === "standard" ? "quiz-list-standard" : "quiz-list-wrong");
+  const container = document.getElementById(SET_MAP[key] === QUIZ ? "quiz-list-standard" : SET_MAP[key] === QUIZ_COST ? "quiz-list-cost" : "quiz-list-wrong");
   container.querySelectorAll(".opt").forEach(b => {
     b.disabled = false;
     b.classList.remove("correct", "wrong");
@@ -267,7 +271,7 @@ function updateMasteredCount() {
   const total = document.getElementById("mn-total");
   if (total) total.textContent = MNEMONICS.length;
   const qt = document.getElementById("quiz-total");
-  if (qt) qt.textContent = QUIZ.length + QUIZ_WRONG.length;
+  if (qt) qt.textContent = QUIZ.length + QUIZ_WRONG.length + QUIZ_COST.length;
 }
 
 // ---------- 初始化 ----------
