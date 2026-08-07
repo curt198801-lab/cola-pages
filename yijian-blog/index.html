@@ -17,6 +17,7 @@
       <a href="#" data-section="material">材料·危大</a>
       <a href="#" data-section="safety">施工安全</a>
       <a href="#" data-section="cost">成本管理</a>
+      <a href="#" data-section="quality">质量管理</a>
       <a href="#" data-section="mnemonics">口诀总表</a>
       <a href="#" data-section="quiz">自测</a>
     </nav>
@@ -59,15 +60,20 @@
         <h3>施工成本管理（第十章）</h3>
         <p>挣值法三兄弟 BCWP/BCWS/ACWP · 偏差方向 · 价值工程 · 成本核算。多选高频，公式最易混。</p>
       </a>
-      <a class="map-card c4" data-goto="mnemonics" href="#">
+      <a class="map-card c7" data-goto="quality" href="#">
         <div class="num">5</div>
+        <h3>施工质量管理（第九章）</h3>
+        <p>验收层级五级 · 现场检查五查 · 试验法 · 抹灰饰面区分 · 关键数字。单选多选双杀章。</p>
+      </a>
+      <a class="map-card c4" data-goto="mnemonics" href="#">
+        <div class="num">6</div>
         <h3>口诀总表</h3>
         <p>全部口诀一页速查，考前 10 分钟过一遍，标记已掌握的自动记录进度。</p>
       </a>
       <a class="map-card c5" data-goto="quiz" href="#">
-        <div class="num">6</div>
+        <div class="num">7</div>
         <h3>自测闭环</h3>
-        <p>48 道自测题分三套：全考点 · 成本管理 · 错题重练，选完即出解析，错了回看口诀。</p>
+        <p>93 道自测题分四套：全考点 · 成本管理 · 质量管理 · 错题重练，选完即出解析。</p>
       </a>
     </div>
 
@@ -131,6 +137,18 @@
   </div>
 </section>
 
+<!-- ============ 质量管理 ============ -->
+<section class="page" id="page-quality" style="display:none;">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">MODULE 5</div>
+      <h2>施工质量管理（第九章）</h2>
+      <p>验收层级五级体系（单位→分部→子分部→分项→检验批）是本章命脉，配合现场检查、试验法、抹灰饰面区分与关键数字，单选多选密度极高。</p>
+    </div>
+    <div id="mn-list-qa"></div>
+  </div>
+</section>
+
 <!-- ============ 口诀总表 ============ -->
 <section class="page" id="page-mnemonics" style="display:none;">
   <div class="wrap">
@@ -162,6 +180,7 @@
       <div class="quiz-tabs">
         <button class="quiz-tab active" data-tab="standard">📝 全考点自测</button>
         <button class="quiz-tab" data-tab="cost">💰 成本管理（13 题）</button>
+        <button class="quiz-tab" data-tab="quality">🔍 质量管理（45 题）</button>
         <button class="quiz-tab" data-tab="wrong">🔁 错题重练（23 题）</button>
       </div>
     </div>
@@ -175,6 +194,11 @@
       <span class="score-chip">得分 <b id="cost-score">0</b> / 24</span>
       <button class="reset-quiz" data-target="cost" style="margin-left:auto;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink-soft);">↺ 重新自测</button>
     </div>
+    <div class="quiz-head" id="chips-quality" style="display:none;">
+      <span class="score-chip">已答 <b id="quality-done">0</b> / 45</span>
+      <span class="score-chip">得分 <b id="quality-score">0</b> / 65</span>
+      <button class="reset-quiz" data-target="quality" style="margin-left:auto;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink-soft);">↺ 重新自测</button>
+    </div>
     <div class="quiz-head" id="chips-wrong" style="display:none;">
       <span class="score-chip">已答 <b id="wrong-done">0</b> / 23</span>
       <span class="score-chip">得分 <b id="wrong-score">0</b> / 38</span>
@@ -182,12 +206,16 @@
     </div>
     <div class="result-banner" id="standard-result"></div>
     <div class="result-banner" id="cost-result" style="display:none;"></div>
+    <div class="result-banner" id="quality-result" style="display:none;"></div>
     <div class="result-banner" id="wrong-result" style="display:none;"></div>
     <div class="quiz-panel" data-panel="standard">
       <div id="quiz-list-standard"></div>
     </div>
     <div class="quiz-panel" data-panel="cost" style="display:none;">
       <div id="quiz-list-cost"></div>
+    </div>
+    <div class="quiz-panel" data-panel="quality" style="display:none;">
+      <div id="quiz-list-quality"></div>
     </div>
     <div class="quiz-panel" data-panel="wrong" style="display:none;">
       <div id="quiz-list-wrong"></div>
@@ -198,7 +226,7 @@
 <footer>
   <div class="wrap">
     一建实务记忆营 · 口诀 + 逻辑 + 自测，三管齐下 🎯<br>
-    内容依据《建筑工程管理与实务》教材精讲（张小强）第十一章讲义、第十章成本管理考点及历年真题整理
+    内容依据《建筑工程管理与实务》教材精讲第九至十一章讲义、真题及建设工程教育网习题整理
   </div>
 </footer>
 
