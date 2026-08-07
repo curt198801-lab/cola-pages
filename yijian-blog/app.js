@@ -1,7 +1,7 @@
 // ===== 一建学习博客 · 交互逻辑 =====
 "use strict";
 
-const SECTIONS = ["home", "contract", "material", "safety", "mnemonics", "quiz"];
+const SECTIONS = ["home", "contract", "material", "safety", "cost", "quality", "energy", "mnemonics", "quiz"];
 
 // 进度：localStorage 保存已掌握口诀、自测记录
 const store = {
@@ -31,13 +31,14 @@ function navTo(id) {
 
 // ---------- 口诀卡片渲染 ----------
 function renderMnemonics() {
-  const tagClass = { "合同管理": "tag-contract", "材料·危大": "tag-material", "施工安全": "tag-safety", "成本管理": "tag-cost", "质量管理": "tag-qa" };
+  const tagClass = { "合同管理": "tag-contract", "材料·危大": "tag-material", "施工安全": "tag-safety", "成本管理": "tag-cost", "质量管理": "tag-qa", "建筑节能": "tag-energy" };
   const targets = [
     ["合同管理", "mn-list-contract"],
     ["材料·危大", "mn-list-material"],
     ["施工安全", "mn-list-safety"],
     ["成本管理", "mn-list-cost"],
-    ["质量管理", "mn-list-qa"]
+    ["质量管理", "mn-list-qa"],
+    ["建筑节能", "mn-list-energy"]
   ];
   targets.forEach(([sec, elId]) => {
     const container = document.getElementById(elId);
@@ -135,14 +136,15 @@ function renderTable() {
 }
 
 // ---------- 自测（双题库：全考点 / 错题重练） ----------
-let quizState = { standard: {}, cost: {}, quality: {}, wrong: {} };
+let quizState = { standard: {}, cost: {}, quality: {}, energy: {}, wrong: {} };
 const QUIZ_SETS = [
   { key: "standard", list: QUIZ, container: "quiz-list-standard", isWrong: false },
   { key: "cost", list: QUIZ_COST, container: "quiz-list-cost", isWrong: false },
   { key: "quality", list: QUIZ_QUALITY, container: "quiz-list-quality", isWrong: false },
+  { key: "energy", list: QUIZ_ENERGY, container: "quiz-list-energy", isWrong: false },
   { key: "wrong", list: QUIZ_WRONG, container: "quiz-list-wrong", isWrong: true }
 ];
-const SET_MAP = { standard: QUIZ, cost: QUIZ_COST, quality: QUIZ_QUALITY, wrong: QUIZ_WRONG };
+const SET_MAP = { standard: QUIZ, cost: QUIZ_COST, quality: QUIZ_QUALITY, energy: QUIZ_ENERGY, wrong: QUIZ_WRONG };
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 
@@ -248,7 +250,7 @@ function setQuizTab(key) {
   document.querySelectorAll(".quiz-tab").forEach(b => {
     b.classList.toggle("active", b.dataset.tab === key);
   });
-  ["standard", "cost", "quality", "wrong"].forEach(k => {
+  ["standard", "cost", "quality", "energy", "wrong"].forEach(k => {
     document.getElementById("chips-" + k).style.display = k === key ? "flex" : "none";
   });
   document.querySelectorAll(".quiz-panel").forEach(p => {
@@ -257,9 +259,9 @@ function setQuizTab(key) {
 }
 
 function resetQuiz(key) {
-  if (!confirm("确定要清空「" + (key === "standard" ? "全考点自测" : key === "cost" ? "成本管理自测" : key === "quality" ? "质量管理自测" : "错题重练") + "」的作答记录重新开始吗？")) return;
+  if (!confirm("确定要清空「" + (key === "standard" ? "全考点自测" : key === "cost" ? "成本管理自测" : key === "quality" ? "质量管理自测" : key === "energy" ? "建筑节能自测" : "错题重练") + "」的作答记录重新开始吗？")) return;
   quizState[key] = {};
-  const container = document.getElementById(SET_MAP[key] === QUIZ ? "quiz-list-standard" : SET_MAP[key] === QUIZ_COST ? "quiz-list-cost" : SET_MAP[key] === QUIZ_QUALITY ? "quiz-list-quality" : "quiz-list-wrong");
+  const container = document.getElementById(SET_MAP[key] === QUIZ ? "quiz-list-standard" : SET_MAP[key] === QUIZ_COST ? "quiz-list-cost" : SET_MAP[key] === QUIZ_QUALITY ? "quiz-list-quality" : SET_MAP[key] === QUIZ_ENERGY ? "quiz-list-energy" : "quiz-list-wrong");
   container.querySelectorAll(".opt").forEach(b => {
     b.disabled = false;
     b.classList.remove("correct", "wrong");
@@ -273,7 +275,7 @@ function updateMasteredCount() {
   const total = document.getElementById("mn-total");
   if (total) total.textContent = MNEMONICS.length;
   const qt = document.getElementById("quiz-total");
-  if (qt) qt.textContent = QUIZ.length + QUIZ_WRONG.length + QUIZ_COST.length + QUIZ_QUALITY.length;
+  if (qt) qt.textContent = QUIZ.length + QUIZ_WRONG.length + QUIZ_COST.length + QUIZ_QUALITY.length + QUIZ_ENERGY.length;
 }
 
 // ---------- 初始化 ----------

@@ -111,6 +111,7 @@ section.page { padding: 36px 0 60px; }
 .tag-safety { background: var(--amber); }
 .tag-cost { background: #e65100; }
 .tag-qa { background: #0d7377; }
+.tag-energy { background: #2e7d32; }
 .mn-card h3 { font-size: 18px; color: var(--ink); }
 .mn-card .koujue {
   margin: 12px 0; padding: 14px 18px; border-radius: 10px;
