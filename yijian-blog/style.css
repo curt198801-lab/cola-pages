@@ -78,6 +78,7 @@ nav.main a.active { background: var(--blue); color: #fff; font-weight: 600; }
 .map-card h3 { font-size: 16px; margin-bottom: 4px; }
 .map-card p { font-size: 13px; color: var(--ink-soft); }
 .c1 .num { background: var(--blue); } .c1:hover { border-color: var(--blue); }
+.c9 .num { background: #6a1b9a; } .c9:hover { border-color: #6a1b9a; }
 .c2 .num { background: #7c5cbf; } .c2:hover { border-color: #7c5cbf; }
 .c3 .num { background: #b45309; } .c3:hover { border-color: #b45309; }
 .c4 .num { background: var(--amber); } .c4:hover { border-color: var(--amber); }
@@ -112,6 +113,7 @@ section.page { padding: 36px 0 60px; }
 .tag-cost { background: #e65100; }
 .tag-qa { background: #0d7377; }
 .tag-energy { background: #2e7d32; }
+.tag-schedule { background: #6a1b9a; }
 .mn-card h3 { font-size: 18px; color: var(--ink); }
 .mn-card .koujue {
   margin: 12px 0; padding: 14px 18px; border-radius: 10px;
